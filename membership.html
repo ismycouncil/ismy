@@ -1,73 +1,76 @@
 <!doctype html>
+
 <html lang="en-MY">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Membership | ISMy</title>
     <meta
-      name="description"
       content="Compare the membership categories, check eligibility and contact the Secretary about applying."
+      name="description"
     />
-    <link rel="stylesheet" href="assets/style.css" />
-    <script defer src="assets/search.js"></script>
-    <script defer src="assets/site.js"></script>
+    <link href="assets/style.css" rel="stylesheet" />
+    <script defer="" src="assets/search.js"></script>
+    <script defer="" src="assets/site.js"></script>
+    <script defer="" src="assets/application.js"></script>
   </head>
   <body>
-    <a href="#main" class="skip">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a href="index.html" class="logo"
-          ><img src="assets/ismy.png" alt="Institut Statistik Malaysia home"
+        <a class="logo" href="index.html"
+          ><img alt="Institut Statistik Malaysia home" src="assets/ismy.png"
         /></a>
-        <nav id="nav" aria-label="Main">
-          <a href="about.html">About ISMy</a
+        <nav aria-label="Main" id="nav">
+          <a href="about.html">About ISMy</a><a href="council.html">Council</a
           ><a aria-current="page" href="membership.html">Membership</a
           ><a href="events.html">Events</a
           ><a href="journal.html">Publications</a
           ><a href="awards.html">Awards</a><a href="news.html">News</a
           ><a href="contact.html">Contact</a>
         </nav>
-        <button id="search" aria-label="Search ISMy">
+        <button aria-label="Search ISMy" id="search">
           <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
             fill="none"
+            height="24"
             stroke="currentColor"
             stroke-width="1.8"
+            viewbox="0 0 24 24"
+            width="24"
           >
-            <circle cx="10" cy="10" r="7.4" />
-            <path d="M15.5 15.5L22 22" />
+            <circle cx="10" cy="10" r="7.4"></circle>
+            <path d="M15.5 15.5L22 22"></path>
           </svg></button
-        ><button id="menu" aria-controls="nav" aria-expanded="false">
+        ><button aria-controls="nav" aria-expanded="false" id="menu">
           Menu ☰
         </button>
       </div>
     </header>
     <dialog aria-label="Site search">
-      <button id="close" aria-label="Close search">×</button>
+      <button aria-label="Close search" id="close">×</button>
       <h2>Search ISMy</h2>
       <input
-        autofocus
-        type="search"
-        placeholder="Search by topic or name"
         aria-label="Search by topic or name"
+        autofocus=""
+        placeholder="Search by topic or name"
+        type="search"
       />
-      <div id="results" aria-live="polite"></div>
+      <div aria-live="polite" id="results"></div>
     </dialog>
     <main id="main">
       <section class="title">
         <div class="wrap">
-          <a href="index.html">Home</a> &nbsp; / &nbsp; Membership
+          <a href="index.html">Home</a>   /   Membership
           <h1>Membership</h1>
           <p>
-            Compare the membership categories, check eligibility and contact the
-            Secretary about applying.
+            Check your eligibility and annual or lifetime fee, then prepare your
+            application for Council review.
           </p>
         </div>
       </section>
       <section class="wrap block content">
         <div>
+          <a class="more" href="#apply">Go to the application form ↓</a>
           <h2 id="fees">Categories and fees</h2>
           <div class="row">
             <strong>Regular · RM50 annually</strong>
@@ -113,37 +116,105 @@
               <a href="awards.html#honorary">View honorary members</a>.
             </div>
           </div>
-          <h2>Applying for membership</h2>
+          <h2 id="apply">Applying for membership</h2>
           <p>
-            Choose a category below to request application instructions from the
-            Secretary. Council reviews all applications. Active regular,
-            lifetime and corporate members have voting rights.
+            Complete the form, review your application and send it from your
+            email account to ismycouncil@gmail.com. Council reviews applications
+            before admission. Active regular, lifetime and corporate members
+            have voting rights.
           </p>
-          <form>
+          <form
+            action="mailto:ismycouncil@gmail.com"
+            id="application"
+            method="post"
+          >
+            <small>Membership application</small>
+            <p>
+              All fields are required unless marked optional. Do not include
+              identity numbers, payment details or supporting documents.
+            </p>
             <label for="category">Membership category</label
-            ><select id="category">
-              <option>Regular</option>
-              <option>Student</option>
-              <option>Associate</option>
-              <option>Lifetime</option>
-              <option>Corporate</option>
+            ><select id="category" required="">
+              <option value="">Select a category</option>
+              <option value="Regular">Regular · RM50 annually</option>
+              <option value="Student">Student · RM10 annually</option>
+              <option value="Associate">Associate · RM30 annually</option>
+              <option value="Lifetime">Lifetime · RM360</option>
+              <option value="Corporate">Corporate · RM500 minimum</option>
             </select>
-            <a
-              id="request"
-              class="btn"
-              href="mailto:ismycouncil@gmail.com?subject=Membership%20enquiry"
-              >Request application instructions ↗</a
+            <label for="full">Full name</label
+            ><input
+              autocomplete="name"
+              id="full"
+              maxlength="100"
+              pattern=".*\S.*"
+              required=""
+            />
+            <label for="email">Email address</label
+            ><input
+              autocomplete="email"
+              id="email"
+              maxlength="120"
+              required=""
+              type="email"
+            />
+            <label for="phone">Phone number (optional)</label
+            ><input autocomplete="tel" id="phone" maxlength="28" type="tel" />
+            <label for="org">Institution or organisation</label
+            ><input
+              autocomplete="organization"
+              id="org"
+              maxlength="110"
+              pattern=".*\S.*"
+              placeholder="Enter Independent if unaffiliated"
+              required=""
+            />
+            <label for="detail" id="prompt"
+              >Qualification or relevant experience</label
+            ><textarea
+              id="detail"
+              maxlength="300"
+              required=""
+              rows="4"
+            ></textarea>
+            <label class="check"
+              ><input id="agree" required="" type="checkbox" /> I confirm that
+              my details are accurate and agree to ISMy using them to assess my
+              application and contact me.</label
+            >
+            <p>
+              Details stay in this browser tab until you choose to copy them or
+              open your email app.
+            </p>
+            <button class="btn" disabled="" type="submit">
+              Review application →
+            </button>
+            <button type="reset">Clear form</button>
+            <noscript
+              >Enable JavaScript to prepare an application or contact
+              ismycouncil@gmail.com.</noscript
             >
           </form>
-          <p>
-            This opens your email app. You can also write to
-            <a href="mailto:ismycouncil@gmail.com">ismycouncil@gmail.com</a>. An
-            enquiry does not register you as a member. Please leave identity
-            numbers and documents out of your email.
-          </p>
+          <section hidden="" id="review">
+            <h3 tabindex="-1">Review your application</h3>
+            <p>
+              Send the details below to <strong>ismycouncil@gmail.com</strong>.
+              If you use webmail, copy the application into a new message.
+            </p>
+            <pre id="message"></pre>
+            <a class="btn" id="request">Open email draft</a>
+            <button id="copy">Copy application</button>
+            <p id="feedback" role="status"></p>
+            <p>
+              <strong>Nothing has been sent by this website.</strong> Press Send
+              in your email app to complete this step.
+            </p>
+            <button id="edit">← Edit details</button>
+          </section>
         </div>
         <aside>
           <small>Explore ISMy</small><a href="about.html">About ISMy</a
+          ><a href="council.html">Council</a
           ><a aria-current="page" href="membership.html">Membership</a
           ><a href="events.html">Events</a
           ><a href="journal.html">Publications</a
@@ -157,17 +228,17 @@
       <div class="wrap">
         <div class="foot">
           <div>
-            <a href="index.html" class="logo"
+            <a class="logo" href="index.html"
               ><img
-                src="assets/ismy.png"
                 alt="Institut Statistik Malaysia home"
+                src="assets/ismy.png"
             /></a>
             <p>
               <a href="mailto:ismycouncil@gmail.com">ismycouncil@gmail.com</a>
             </p>
           </div>
           <div>
-            <a href="about.html">About ISMy</a
+            <a href="about.html">About ISMy</a><a href="council.html">Council</a
             ><a aria-current="page" href="membership.html">Membership</a
             ><a href="events.html">Events</a
             ><a href="journal.html">Publications</a
