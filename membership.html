@@ -12,7 +12,36 @@
     <link href="assets/style.css" rel="stylesheet" />
     <script defer="" src="assets/search.js"></script>
     <script defer="" src="assets/site.js"></script>
-    <script defer="" src="assets/application.js"></script>
+    <script defer="" src="assets/membership-pdf.js"></script>
+    <style>
+      #review .delivery {
+        border-top: 1px solid #b4cbcf;
+        padding: 20px 0;
+      }
+      #review .delivery p {
+        margin: 8px 0 16px;
+      }
+      #review .methods {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      #review .btn {
+        max-width: 100%;
+        white-space: normal;
+      }
+      #review h4 {
+        font: normal 28px Georgia;
+        margin: 20px 0 0;
+      }
+      #review #share {
+        margin-top: 12px;
+      }
+      #review #message {
+        font-size: 16px;
+      }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -118,10 +147,10 @@
           </div>
           <h2 id="apply">Applying for membership</h2>
           <p>
-            Complete the form, review your application and send it from your
-            email account to ismycouncil@gmail.com. Council reviews applications
-            before admission. Active regular, lifetime and corporate members
-            have voting rights.
+            Complete the form and review your PDF. Email it to
+            ismycouncil@gmail.com. Council reviews applications before
+            admission. Active regular, lifetime and corporate members have
+            voting rights.
           </p>
           <form
             action="mailto:ismycouncil@gmail.com"
@@ -183,8 +212,8 @@
               application and contact me.</label
             >
             <p>
-              Details stay in this browser tab until you choose to copy them or
-              open your email app.
+              Your browser prepares the PDF on your device. No application data
+              is uploaded to this website.
             </p>
             <button class="btn" disabled="" type="submit">
               Review application →
@@ -195,21 +224,55 @@
               ismycouncil@gmail.com.</noscript
             >
           </form>
-          <section hidden="" id="review">
+          <section hidden id="review">
             <h3 tabindex="-1">Review your application</h3>
             <p>
-              Send the details below to <strong>ismycouncil@gmail.com</strong>.
-              If you use webmail, copy the application into a new message.
+              Check your details before emailing the PDF to
+              <strong>ismycouncil@gmail.com</strong>.
             </p>
             <pre id="message"></pre>
-            <a class="btn" id="request">Open email draft</a>
-            <button id="copy">Copy application</button>
-            <p id="feedback" role="status"></p>
-            <p>
-              <strong>Nothing has been sent by this website.</strong> Press Send
-              in your email app to complete this step.
-            </p>
-            <button id="edit">← Edit details</button>
+            <button type="button" id="edit">← Edit details</button>
+            <button type="button" id="copy">Copy application</button>
+            <p role="status" id="feedback"></p>
+            <div id="ready" hidden>
+              <h4>Send your application</h4>
+              <p>
+                Choose one method. You still need to press
+                <strong>Send</strong> in your email app.
+              </p>
+              <div class="delivery">
+                <strong>Email draft with PDF attached</strong>
+                <p>
+                  Open the downloaded .eml file in a compatible desktop mail
+                  app. Check the recipient and attachment. If the message opens
+                  read-only, use the PDF option below.
+                </p>
+                <a class="btn" id="draft" download="ISMy-Membership.eml"
+                  >Download email draft (.eml)</a
+                >
+              </div>
+              <div class="delivery">
+                <strong>Gmail, webmail or mobile</strong>
+                <p>
+                  Download the PDF, open a new email and attach the saved file
+                  manually. The email link fills in the address, subject and
+                  message.
+                </p>
+                <div class="methods">
+                  <a class="btn" id="pdf">1. Download PDF</a
+                  ><a id="request">2. Open email draft</a>
+                </div>
+                <button type="button" id="share" hidden>
+                  Share PDF via another app
+                </button>
+              </div>
+              <p>
+                On a shared device, remove the downloaded files when you finish.
+              </p>
+            </div>
+            <button type="button" id="retry" hidden>
+              Try creating the PDF again
+            </button>
           </section>
         </div>
         <aside>
