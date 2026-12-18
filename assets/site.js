@@ -38,22 +38,6 @@ find("#search").onclick = () => {
 };
 find("#close").onclick = () => dialog.close();
 input.oninput = search;
-const category = find("#category");
-if (category) {
-  const update = () => {
-    find("#request").href =
-      "mailto:ismycouncil@gmail.com?subject=" +
-      encodeURIComponent(category.value + " membership enquiry") +
-      "&body=" +
-      encodeURIComponent(
-        "Dear ISMy Secretary,\n\nCould you please send me the application instructions for " +
-          category.value.toLowerCase() +
-          " membership?\n\nThank you.",
-      );
-  };
-  category.onchange = update;
-  update();
-}
 const canvas = find("canvas");
 if (canvas) {
   // Orthographic projection of a mixture of three Gaussian kernels.
